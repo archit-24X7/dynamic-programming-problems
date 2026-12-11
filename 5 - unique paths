@@ -1,0 +1,24 @@
+class Solution {
+    public int uniquePaths(int m, int n) {
+        int[][] numberOfpaths = new int[m][n];
+
+        for(int j = 0; j < n; j++)
+        {
+            numberOfpaths[0][j] = 1;
+        }
+        for(int i = 0; i < m; i++)
+        {
+            numberOfpaths[i][0] = 1;
+        }
+
+        for(int i = 1; i < m; i++)
+        {
+            for(int j = 1; j < n; j++)
+            {
+                numberOfpaths[i][j] = numberOfpaths[i - 1][j] + numberOfpaths[i][j - 1];
+            }
+        }
+
+        return numberOfpaths[m - 1][n - 1];
+    }
+}
